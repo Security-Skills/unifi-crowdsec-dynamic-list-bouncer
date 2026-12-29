@@ -51,13 +51,23 @@
 | 3.4 | Wrap the working call in a small script that can be run after the exporter finishes. | Manual or cron invocation refreshes the list. |
 | 3.5 | Document the exact API call (method, path, headers, body) in this repo. | Future automation can reuse the call. |
 
-### Phase 4 — Persistence & automation (optional)
+### Phase 4 — Persistence, rebuild & self-heal
 
 | Step | Action | Success criteria |
 |------|--------|------------------|
-| 4.1 | Run `install-unifi-persistence.sh` and reboot the Cloud Key / UXG. | Server starts automatically after boot. |
-| 4.2 | Add a cron job or systemd timer (or UniFi OS equivalent) that runs the exporter every N hours. | Lists are refreshed on schedule. |
-| 4.3 | Chain the on-demand refresh call after a successful export. | UniFi list updates shortly after the exporter runs. |
+| 4.1 | Place the CrowdSec API key in `/data/crowdsec-lists/api-key` (mode 600). | File exists and is not world-readable. |
+| 4.2 | Run `install-unifi-persistence.sh` (from the scripts directory so it copies the exporter). | `/data/on_boot.d/99-crowdsec-lists.sh` is created and executable. |
+| 4.3 | Reboot the Cloud Key / UXG (or run the on-boot script manually). | Log shows package checks, exporter run, delay, self-check, and server start. |
+| 4.4 | Confirm list files under `/data/crowdsec-lists/` contain data after boot. | At least one `crowdsec-v4-*.txt` has > 0 lines. |
+| 4.5 | (Optional) Force an empty state and reboot again to verify self-heal re-runs the exporter. | Second exporter run occurs and lists are repopulated. |
+| 4.6 | After a firmware update, confirm the on-boot script still runs and rebuilds missing packages. | `jq` (etc.) is reinstalled if wiped; server and lists come back. |
+
+The on-boot script now:
+- Reinstalls `curl`, `jq`, and `python3` if missing (apt or opkg).
+- Runs the exporter using the key from `/data/crowdsec-lists/api-key`.
+- Waits 15 seconds, then checks that list files contain data.
+- Re-runs the exporter up to 2 more times if the files are empty.
+- Starts the HTTP server.
 
 ## Open questions / risks
 
