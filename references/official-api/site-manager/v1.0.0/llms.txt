@@ -1,0 +1,29 @@
+# Site Manager API Documentation (v1.0.0)
+
+> Site Manager API reference for version v1.0.0. For all services and latest versions, see [llms.txt](https://developer.ui.com/llms.txt).
+
+Authentication: All APIs use API Key authentication via the `X-API-KEY` header. Generate keys at unifi.ui.com.
+
+## Specifications
+- [OpenAPI Spec](https://developer.ui.com/site-manager/v1.0.0/openapi.json): Machine-readable OpenAPI specification
+- [Postman Collection](https://developer.ui.com/site-manager/v1.0.0/postman-collection.json): Postman collection for import
+
+## Site Manager (v1.0.0)
+
+**General**
+- [Getting Started](https://developer.ui.com/site-manager/v1.0.0/gettingstarted)
+- [Response Format](https://developer.ui.com/site-manager/v1.0.0/responseformat)
+- [Version Control](https://developer.ui.com/site-manager/v1.0.0/versioncontrol)
+
+**API Endpoints**
+
+*API Endpoints*
+- `GET /v1/hosts` - [List Hosts](https://developer.ui.com/site-manager/v1.0.0/listhosts)
+- `GET /v1/hosts/{id}` - [Get Host by ID](https://developer.ui.com/site-manager/v1.0.0/gethostbyid)
+- `GET /v1/sites` - [List Sites](https://developer.ui.com/site-manager/v1.0.0/listsites)
+- `GET /v1/devices` - [List Devices](https://developer.ui.com/site-manager/v1.0.0/listdevices)
+- `GET /v1/isp-metrics/{type}` - [Get ISP Metrics](https://developer.ui.com/site-manager/v1.0.0/getispmetrics)
+- `POST /v1/isp-metrics/{type}/query` - [Query ISP Metrics](https://developer.ui.com/site-manager/v1.0.0/queryispmetrics)
+- `GET /v1/sd-wan-configs` - [List SD-WAN Configs](https://developer.ui.com/site-manager/v1.0.0/listsdwanconfigs)
+- `GET /v1/sd-wan-configs/{id}` - [Get SD-WAN Config by ID](https://developer.ui.com/site-manager/v1.0.0/getsdwanconfigbyid)
+- `GET /v1/sd-wan-configs/{id}/status` - [Get SD-WAN Config Status](https://developer.ui.com/site-manager/v1.0.0/getsdwanconfigstatus)
